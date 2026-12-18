@@ -13,6 +13,9 @@ xcuserdata/
 *.dSYM.zip
 *.dSYM
 
+# Local Apple Xcode skills
+/.agents/skills/xcode-skills/
+
 ## Playgrounds
 timeline.xctimeline
 playground.xcworkspace
