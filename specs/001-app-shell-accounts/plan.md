@@ -107,3 +107,5 @@ Accounts; reconsider promotion only when a second feature actually needs it.
 
 No constitutional exceptions or excess layers. No HTTP, persistent storage, shared Accounts
 domain module, second application target, or speculative backend contracts.
+
+\
