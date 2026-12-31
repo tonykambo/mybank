@@ -1,0 +1,35 @@
+
+# macOS
+.DS_Store
+
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Swift Package Manager
+.build/
+
+# Spec Kit local caches and configuration
+.specify/extensions/.cache/
+.specify/extensions/.backup/
+.specify/extensions/*/local-config.yml
+
+# AI coding agent local settings
+.claude/settings.local.json
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.mobileprovision
+
+# Temporary files
+*.log
+*.tmp
+*.swp
