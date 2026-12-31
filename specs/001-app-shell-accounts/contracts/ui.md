@@ -6,6 +6,14 @@ content from the artwork. The spec records the approved fictitious greeting, der
 combined balance, and visible but disabled detail actions. The design decision to use
 exact Figma tab icons instead of SF Symbols still applies.
 
+For the demo, Figma cannot be edited to bind the remaining literal values. Use only
+the bound Semantic subset for custom styling: reuse bound heading typography for the
+display balance, bound spacing for padding and gaps, and secondary text on a surface
+for the visibly disabled controls. Native control sizing is used where appropriate.
+Use system typography at the bound sizes and weights if the Inter font is unavailable.
+These are documented visual approximations, not new token values or claims of
+pixel-exact parity.
+
 | Surface | Design source | Contract |
 |---|---|---|
 | Accounts and shell | Accounts `132:9444`; tab component `91:975` | Use the Figma header and stacked row treatment. Keep the approved fictitious greeting and computed aggregate. Show the spec's account order, names, balances and identifiers rather than the frame's examples. Use the exact wallet, credit-card, lightbulb and message-circle artwork for Accounts, Payments, Insights and Messages respectively. Tab labels, selection and actions must remain accessible. |

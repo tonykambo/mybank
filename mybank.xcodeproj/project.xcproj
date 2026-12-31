@@ -10,10 +10,26 @@
       "Base",
     ],
   },
+  "packages": [
+    {
+      "kind": "local",
+      "path": "Packages/Core",
+    }, {
+      "kind": "local",
+      "path": "Packages/DesignSystem",
+    }, {
+      "kind": "remote",
+      "repository": "https://github.com/pointfreeco/swift-snapshot-testing",
+      "version": {
+        "version": "1.19.7",
+      },
+    },
+  ],
   "files": [
     { "kind": "folder", "path": "mybank", "target-membership": [ "mybank" ] },
     { "kind": "folder", "path": "mybankTests", "target-membership": [ "mybankTests" ] },
     { "kind": "folder", "path": "mybankUITests", "target-membership": [ "mybankUITests" ] },
+    { "kind": "folder", "path": "Packages/DesignSystem/Tests/DesignSystemTests", "target-membership": [ "DesignSystemTests" ] },
     {
       "kind": "group",
       "name": "Products",
@@ -21,6 +37,7 @@
         { "path": "<PRODUCTS>/mybank.app", "id": "4F2015D230E6042000E1DE7C", "type": "wrapper.application", "index": false },
         { "path": "<PRODUCTS>/mybankTests.xctest", "id": "4F2015DF30E6042300E1DE7C", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/mybankUITests.xctest", "id": "4F2015E930E6042300E1DE7C", "type": "wrapper.cfbundle", "index": false },
+        { "path": "<PRODUCTS>/DesignSystemTests.xctest", "id": "D3E5A9001234000000000001", "type": "wrapper.cfbundle", "index": false },
       ],
     },
   ],
@@ -34,6 +51,17 @@
         "compile-sources",
         "frameworks",
         "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "Core",
+          "product-name": "Core",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "package": "DesignSystem",
+          "product-name": "DesignSystem",
+          "build-phase": { "build-phase": "frameworks" },
+        },
       ],
       "build-settings": {
         "ASSETCATALOG_COMPILER_APPICON_NAME": "AppIcon",
@@ -60,7 +88,7 @@
         "SWIFT_DEFAULT_ACTOR_ISOLATION": "MainActor",
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
       },
     }, {
@@ -77,13 +105,19 @@
         "frameworks",
         "resources",
       ],
+      "package-product-members": [
+        {
+          "package": "swift-snapshot-testing",
+          "product-name": "SnapshotTesting",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
       "build-settings": {
         "BUNDLE_LOADER": "$(TEST_HOST)",
         "CODE_SIGN_STYLE": "Automatic",
         "CURRENT_PROJECT_VERSION": "1",
         "DEVELOPMENT_TEAM": "LCDP9ZRL7D",
         "GENERATE_INFOPLIST_FILE": "YES",
-        "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
         "MARKETING_VERSION": "1.0",
         "PRODUCT_BUNDLE_IDENTIFIER": "com.mybankco.mybankTests",
         "PRODUCT_NAME": "$(TARGET_NAME)",
@@ -91,7 +125,7 @@
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/mybank.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/mybank",
       },
@@ -121,9 +155,33 @@
         "SWIFT_APPROACHABLE_CONCURRENCY": "YES",
         "SWIFT_EMIT_LOC_STRINGS": "NO",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
-        "SWIFT_VERSION": "5.0",
+        "SWIFT_VERSION": "6.0",
         "TARGETED_DEVICE_FAMILY": "1,2",
         "TEST_TARGET_NAME": "mybank",
+      },
+    }, {
+      "name": "DesignSystemTests",
+      "id": "D3E5A9001234000000000002",
+      "product": "Products/DesignSystemTests.xctest",
+      "product-type": "bundle.unit-test",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "package": "DesignSystem",
+          "product-name": "DesignSystem",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "GENERATE_INFOPLIST_FILE": "YES",
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.mybankco.mybank.DesignSystemTests",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SWIFT_VERSION": "6.0",
+        "TARGETED_DEVICE_FAMILY": "1,2",
       },
     },
   ],
@@ -180,7 +238,7 @@
     "GCC_WARN_UNINITIALIZED_AUTOS": "YES_AGGRESSIVE",
     "GCC_WARN_UNUSED_FUNCTION": "YES",
     "GCC_WARN_UNUSED_VARIABLE": "YES",
-    "IPHONEOS_DEPLOYMENT_TARGET": "27.3",
+    "IPHONEOS_DEPLOYMENT_TARGET": "27.0",
     "LOCALIZATION_PREFERS_STRING_CATALOGS": "YES",
     "MTL_ENABLE_DEBUG_INFO[config=Debug]": "INCLUDE_SOURCE",
     "MTL_ENABLE_DEBUG_INFO[config=Release]": "NO",
@@ -190,6 +248,7 @@
     "SWIFT_ACTIVE_COMPILATION_CONDITIONS[config=Debug]": "DEBUG $(inherited)",
     "SWIFT_COMPILATION_MODE[config=Release]": "wholemodule",
     "SWIFT_OPTIMIZATION_LEVEL[config=Debug]": "-Onone",
+    "SWIFT_STRICT_CONCURRENCY": "complete",
     "VALIDATE_PRODUCT[config=Release]": "YES",
   },
   "last-upgrade": "27.3",

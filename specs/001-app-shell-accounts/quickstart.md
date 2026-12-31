@@ -1,7 +1,7 @@
 # Quickstart: Validate App Shell and Accounts
 
-Run this guide **after implementation**. This planning step did not build the feature,
-install a dependency, generate tokens, or record snapshots.
+Run this guide against the implementation. For the demo's design substitutions, see
+the [UI contract](contracts/ui.md).
 
 ## Prerequisites and Setup
 
@@ -21,7 +21,8 @@ xcrun swift --version
 xcodebuild -project mybank.xcodeproj -scheme mybank -showdestinations
 xcodebuild -resolvePackageDependencies -project mybank.xcodeproj -scheme mybank
 xcodebuild test -project mybank.xcodeproj -scheme mybank \
-  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.3'
+  -destination 'platform=iOS Simulator,name=iPhone 18 Pro,OS=27.3' \
+  -parallel-testing-enabled NO
 ```
 
 In Xcode, select the same simulator and run the `mybank` scheme with **Product > Run**.
@@ -45,6 +46,20 @@ availability and record that exact-runtime check separately.
    allowed dependency table. Inspect direct type references as well as imports; an
    app-target build cannot rule out folder-level dependencies or mislocated service wiring.
 
+Local compiler evidence (Xcode 27.3, `generic/platform=iOS Simulator`, separate package
+copies and derived data): each inserted import failed with `Unable to resolve module
+dependency`, and each clean rebuild succeeded after the probe was removed.
+
+| Consumer | Rejected imports |
+|---|---|
+| Core | `DesignSystem`, `mybank` |
+| DesignSystem | `Core`, `mybank` |
+
+Folder-boundary review: `App/mybankApp.swift` constructs the concrete service and router;
+Accounts owns fixtures, formatting, and presentation, and imports neither App nor Core.
+Core only imports OSLog and DesignSystem has no project dependencies. This is local review
+evidence, not a substitute for the implementation PR review.
+
 ## Automated Evidence
 
 | Gate | Expected outcome |
@@ -56,6 +71,28 @@ availability and record that exact-runtime check separately.
 
 For the new unit tests, also show a known behaviour violation fails before restoring it.
 Do not commit intentional failures or accept a missing snapshot reference as red evidence.
+
+Local red-to-green evidence: an incorrect zero aggregate, an empty grouping implementation,
+and a missing sheet each failed their targeted tests. Changing `spacing/24` to 25 points
+failed fidelity. Increasing snapshot text size failed both image comparisons without changing
+the reference files. The restored shared suite passed all nine tests on iOS 27.3. The
+unsigned device Release binary reports a 27.0 minimum OS, with Swift 6 and complete strict
+concurrency enabled in the effective build settings. Exact iOS 27.0 runtime testing was
+unavailable locally.
+
+Both UI tests also passed with the simulator set to maximum Dynamic Type. They cover
+all three account routes, the three placeholder tabs, 44-point navigation targets,
+disabled-action semantics, card-mask wording, and dates in individual transaction
+labels. This checks the accessibility tree, not spoken VoiceOver output.
+
+The list and detail snapshots use 440 × 814 and 440 × 894 point content regions,
+respectively, at 3× scale. They exclude native system chrome. To check for generator
+drift without overwriting the checked-in theme:
+
+```sh
+xcrun swift Packages/DesignSystem/Scripts/generate-theme.swift | \
+  cmp - Packages/DesignSystem/Sources/DesignSystem/Theme.swift
+```
 
 ## Acceptance Walkthrough
 
@@ -77,3 +114,8 @@ Do not commit intentional failures or accept a missing snapshot reference as red
    Move VoiceOver focus directly to a transaction without first focusing its date-group
    heading and confirm the row announces its date. Repeat across the date groups.
    Review diagnostic output: no balances, identifiers, transactions or credentials.
+
+Local source and log review found no networking, authentication, persistence, real identifiers,
+or credentials. The app subsystem emitted only `App started`; no MASVS control status changed.
+The disconnected-device walkthrough, manual VoiceOver and five-reviewer checks, and
+implementation PR review still need acceptance evidence.

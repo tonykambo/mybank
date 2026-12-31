@@ -1,0 +1,12 @@
+{
+  "configurations": [
+    { "id": "1459E2B2-A703-46CF-A589-938B330F9BD5", "name": "Default", "options": {} }
+  ],
+  "defaultOptions": {},
+  "testTargets": [
+    { "target": { "containerPath": "container:mybank.xcodeproj", "identifier": "4F2015DE30E6042300E1DE7C", "name": "mybankTests" } },
+    { "target": { "containerPath": "container:mybank.xcodeproj", "identifier": "D3E5A9001234000000000002", "name": "DesignSystemTests" } },
+    { "target": { "containerPath": "container:mybank.xcodeproj", "identifier": "4F2015E830E6042300E1DE7C", "name": "mybankUITests" } }
+  ],
+  "version": 1
+}

@@ -12,6 +12,7 @@ xcuserdata/
 
 # Swift Package Manager
 .build/
+.swiftpm/xcode/xcuserdata/
 
 # Spec Kit local caches and configuration
 .specify/extensions/.cache/
