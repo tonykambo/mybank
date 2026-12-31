@@ -30,6 +30,20 @@ UI tests. On an available iOS 27.0 device or simulator, run the critical path at
 minimum floor; if only 27.3 is locally available, verify the 27.0 build settings and API
 availability and record that exact-runtime check separately.
 
+## Architecture Evidence
+
+1. Review the two `Package.swift` files and the app's linked products against the plan's
+   [dependency rules](plan.md#dependency-rules-and-enforcement). Build Core and DesignSystem
+   separately for an iOS simulator destination rather than as part of the app scheme.
+2. In a disposable checkout, add each forbidden import specified in the plan to a source
+   file belonging to its consumer library, one at a time. Use isolated build output so
+   the app or sibling library build cannot supply modules to that package. Record the
+   compiler's missing-module diagnostic for each probe and a successful build without it.
+   Do not include probes in the PR.
+3. Before merge, record a separate review of `App/`, `Features/`, and Core against the
+   allowed dependency table. Inspect direct type references as well as imports; an
+   app-target build cannot rule out folder-level dependencies or mislocated service wiring.
+
 ## Automated Evidence
 
 | Gate | Expected outcome |

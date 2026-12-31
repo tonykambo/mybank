@@ -22,7 +22,7 @@ Use the existing project and targets. Only tick a task when its work and stated 
 - [ ] T002 Set iOS 27.0, Swift 6, and complete strict concurrency for app and test targets in `mybank.xcodeproj/project.xcproj`; retain the project's native format and confirm the existing `mybank` scheme and iOS 27 simulator destination.
 - [ ] T003 [P] Create the iOS 27.0 Swift 6 Core library in `Packages/Core/Package.swift` and its logging-only API in `Packages/Core/Sources/Core/AppLogger.swift`; use OSLog without financial values, identifiers, transactions, or credentials and add no other infrastructure.
 - [ ] T004 [P] Create the iOS 27.0 Swift 6 DesignSystem library and XCTest target in `Packages/DesignSystem/Package.swift`. Declare its token resource in `Packages/DesignSystem/Sources/DesignSystem/Resources/` and keep it independent of Core.
-- [ ] T005 Link local Core and DesignSystem to the app and exact `SnapshotTesting` 1.19.7 to `mybankTests` only in `mybank.xcodeproj/project.xcproj`. Make `mybank.xcodeproj/xcshareddata/xcschemes/mybank.xcscheme` run hosted, DesignSystem, and UI tests; verify Xcode 27 resolves the dependency and retain `mybank.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`.
+- [ ] T005 Link local Core and DesignSystem to the app and exact `SnapshotTesting` 1.19.7 to `mybankTests` only in `mybank.xcodeproj/project.xcproj`. Make `mybank.xcodeproj/xcshareddata/xcschemes/mybank.xcscheme` run hosted, DesignSystem, and UI tests; verify Xcode 27 resolves the dependency and retain `mybank.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved`. Run and record the isolated package build and forbidden-import compiler checks in `specs/001-app-shell-accounts/quickstart.md`.
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
@@ -105,7 +105,7 @@ previously selected detail doesn't reappear after changing tabs.
 
 - [ ] T029 [P] Run the accessibility and no-colour walkthrough in `specs/001-app-shell-accounts/quickstart.md`: all three journeys with VoiceOver and maximum Dynamic Type, 44-point targets, rendered contrast, no hidden card digits announced, and at least four of five first-time reviewers correctly identifying the named credit and debit without colour.
 - [ ] T030 [P] Verify offline, no authentication, no persistence, obviously fictitious data, no sensitive log output and no credentials against `docs/security/masvs-mapping.md`. If a control status changes, document it in that mapping in the same PR; otherwise leave the mapping unchanged.
-- [ ] T031 Run the full shared-scheme test suite and offline walkthrough in `specs/001-app-shell-accounts/quickstart.md`; verify token, unit, snapshot and UI results, release build settings, iOS 27.0 availability, and acceptance for FR-001–FR-009 and SC-001–SC-005. Record exact-runtime coverage separately if only the 27.3 simulator is available.
+- [ ] T031 Run the full shared-scheme test suite and offline walkthrough in `specs/001-app-shell-accounts/quickstart.md`; verify token, unit, snapshot and UI results, release build settings, iOS 27.0 availability, and acceptance for FR-001–FR-009 and SC-001–SC-005. Require the dependency review and compiler evidence in the implementation PR. Record exact-runtime coverage separately if only the 27.3 simulator is available.
 
 ## Dependencies & Execution Order
 

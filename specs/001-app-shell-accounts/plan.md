@@ -30,7 +30,7 @@ local packages and verify the feature with unit, token-fidelity, snapshot, and U
 | Principle | Pre-research decision and post-design verification gate |
 |---|---|
 | 1. Platform | Pass by design. Existing project reports a 27.3 floor and Swift 5 mode; set 27.0 and Swift 6 strict concurrency explicitly in implementation and inspect all target settings. |
-| 2. Architecture | Pass. App owns concrete dependency wiring and tab selection. Accounts owns its models, service, view model, and router. Core starts with logging only; shared design primitives live in DesignSystem. No feature imports another. |
+| 2. Architecture | Pass by design. App owns concrete dependency wiring and tab selection. Accounts owns its models, service, view model, and router. The [dependency rules](#dependency-rules-and-enforcement) define compiler and PR-review gates. |
 | 3. Design fidelity | Pass with the approved content and action decisions in the [UI contract](contracts/ui.md). Accounts and detail frames were read from Figma. Verify any missing semantic binding with design before implementing the affected styling; do not infer tokens from pixels or literal values. |
 | 4. Security | Pass. Use obviously fictitious identifiers and do not materialize hidden card digits. No sensitive payloads in logs. No status-changing control triggers identified; verify scoped checks against the [MASVS mapping](../../docs/security/masvs-mapping.md) and update that mapping only if a status changes. |
 | 5. Accessibility | Pass by design. Cover Dynamic Type, VoiceOver, 44-point targets, appropriate token contrast, and signed amounts independent of colour. Use the actual frame bindings and verify rendered contrast and readability. |
@@ -78,6 +78,35 @@ mybankUITests/             # List-to-detail-and-close smoke test
 into `App/` and replace its placeholder content rather than adding a second app entry.
 Register the two local package products in the existing project. Keep the fixture store in
 Accounts; reconsider promotion only when a second feature actually needs it.
+
+### Dependency Rules and Enforcement
+
+These are the allowed production dependencies for this slice, in addition to the system
+frameworks each consumer needs. Test-only dependencies stay in test targets.
+
+| Consumer | Allowed project dependencies | Prohibited |
+|---|---|---|
+| `App/` | Accounts' entry, router, and concrete service for composition; Core and DesignSystem public products | Own Accounts domain logic or move its fixture store into the app shell. |
+| `Features/Accounts/` | Accounts-owned models and service protocol; DesignSystem public UI and tokens | Depend on `App/`, another feature, or Core in this slice; construct concrete services outside `App/`. |
+| `Packages/Core` | None; non-UI system APIs for logging | Depend on DesignSystem, the app or any feature; import SwiftUI. |
+| `Packages/DesignSystem` | None; system UI APIs | Depend on Core, the app or any feature. |
+
+**Compiler gate:** Core and DesignSystem are separate library targets with neither a
+dependency on the other nor access to the app module. Link both products into the app, not
+the reverse. Each package must build in isolation for iOS. In a disposable checkout, a
+temporary forbidden import in each package direction (`Core` from DesignSystem and
+`DesignSystem` from Core) and an `import mybank` in each library must fail with a
+missing-module diagnostic. Repeat the affected build after removing each probe to confirm
+the clean source passes. Record the results in the implementation PR; do not commit probes.
+
+**PR-review gate:** `App/` and Accounts share the `mybank` target. The target graph
+cannot enforce folder boundaries or prevent direct references between features in a
+shared target. Before merge, review changed imports, type references, and concrete service
+construction against the table: no Accounts-to-App or Accounts-to-Core references, no
+references between features, and only `App/` constructs and injects concrete services in
+production. Review also rejects Core's use of SwiftUI, which is an SDK module rather than
+a package dependency.
+Treat each violation as a merge blocker, not as compiler-enforced isolation.
 
 ## Implementation Sequence
 
