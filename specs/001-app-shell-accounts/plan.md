@@ -110,8 +110,9 @@ Treat each violation as a merge blocker, not as compiler-enforced isolation.
 
 ## Implementation Sequence
 
-1. Establish the iOS 27 build, shared `mybank` scheme and local package targets. Make their
-   XCTest targets available in the scheme's Test action alongside the hosted and UI targets.
+1. Establish the iOS 27 project, shared `mybank` scheme and buildable local package
+   scaffolds. Make their XCTest targets available in the scheme's Test action alongside
+   the hosted and UI targets. Do not register an unavailable token resource in the scaffold.
 2. Bootstrap the design contract from the union of verified Semantic bindings for the two
    selected frames. Preserve Figma keys, type, mode and typed value in
    `Packages/DesignSystem/Sources/DesignSystem/Resources/tokens.json`; derive public Swift
@@ -119,7 +120,9 @@ Treat each violation as a merge blocker, not as compiler-enforced isolation.
    sRGB SwiftUI `Color` extension and `CGFloat` spacing/radius namespaces. Include verified
    type roles for the two screens, mapped to Dynamic Type; verify font assets and semantic
    bindings for any required values not present in the captured selection. Never label this
-   slice export as a full collection. No Figma access is required at runtime or test time.
+   slice export as a full collection. Register the token resource after export, then run
+   the isolated package builds and forbidden-import compiler probes. No Figma access is
+   required at runtime or test time.
 3. Use a typed feature-private `AccountsService` read boundary and an immutable synchronous
    in-memory implementation. Inject it into a `@MainActor @Observable` Accounts view
    model. Prepare signed amounts, safe identifier presentation, and dated transaction groups

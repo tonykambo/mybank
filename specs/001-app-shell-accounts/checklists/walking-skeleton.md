@@ -37,7 +37,7 @@ and [validation guide](../quickstart.md).
 - [x] CHK015 Is the allowed dependency direction between app, features, Core, and DesignSystem documented, including the forbidden package dependencies and feature-to-feature imports? [Clarity, Constitution §2, Plan §Dependency Rules and Enforcement]
   **Resolved:** The [dependency table](../plan.md#dependency-rules-and-enforcement) names
   the allowed and forbidden dependencies for each consumer.
-- [x] CHK016 Does the plan identify which forbidden dependencies must be rejected by the compiler and distinguish those from feature folders sharing a module, where a no-import rule alone is not compiler enforcement? [Coverage, Plan §Dependency Rules and Enforcement, Quickstart §Architecture Evidence, Tasks T005/T031]
+- [x] CHK016 Does the plan identify which forbidden dependencies must be rejected by the compiler and distinguish those from feature folders sharing a module, where a no-import rule alone is not compiler enforcement? [Coverage, Plan §Dependency Rules and Enforcement, Quickstart §Architecture Evidence, Tasks T009/T031]
   **Resolved:** The plan requires isolated negative and clean package builds, and a
   separate merge-blocking review for rules the shared app target cannot enforce.
 - [x] CHK017 Is it explicit that the in-memory Accounts store and its data belong to Accounts, with neither shared storage nor promotion of account data in this slice? [Consistency, Constitution §2, Plan §Technical Context, Tasks T013/T020]

@@ -32,7 +32,8 @@ availability and record that exact-runtime check separately.
 
 ## Architecture Evidence
 
-1. Review the two `Package.swift` files and the app's linked products against the plan's
+1. After T008 has generated and registered the token resource, review the two
+   `Package.swift` files and the app's linked products against the plan's
    [dependency rules](plan.md#dependency-rules-and-enforcement). Build Core and DesignSystem
    separately for an iOS simulator destination rather than as part of the app scheme.
 2. In a disposable checkout, add each forbidden import specified in the plan to a source
@@ -71,6 +72,8 @@ Do not commit intentional failures or accept a missing snapshot reference as red
    and Woolworths as a debit. At least four must identify both on their first attempt. Verify
    all rendered amounts and the zero test case match the [format rules](data-model.md).
 5. Walk all three journeys with VoiceOver and at the largest supported text size. Verify
-   safe identifier announcements, disabled controls, dates and signs in context, preserved
-   information, 44-point targets, and required contrast against the [UI contract](contracts/ui.md).
+   safe identifier announcements, disabled controls, signs in context, preserved information,
+   44-point targets, and required contrast against the [UI contract](contracts/ui.md).
+   Move VoiceOver focus directly to a transaction without first focusing its date-group
+   heading and confirm the row announces its date. Repeat across the date groups.
    Review diagnostic output: no balances, identifiers, transactions or credentials.

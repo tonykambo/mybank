@@ -2,9 +2,9 @@
 
 This slice exposes a UI only, not a network or storage API. The [spec](../spec.md) owns
 required data and journeys; Figma owns layout and visual roles. Do not copy fixture
-content from the artwork. The following additions and deviations were approved during
-planning: include a fictitious greeting and derived combined balance; use exact Figma
-tab icons instead of SF Symbols; keep Pay, Transfer and Details visible but inert.
+content from the artwork. The spec records the approved fictitious greeting, derived
+combined balance, and visible but disabled detail actions. The design decision to use
+exact Figma tab icons instead of SF Symbols still applies.
 
 | Surface | Design source | Contract |
 |---|---|---|
@@ -18,7 +18,7 @@ tab icons instead of SF Symbols; keep Pay, Transfer and Details visible but iner
 |---|---|
 | Navigation | `shell.tab.accounts`, `shell.tab.payments`, `shell.tab.insights`, `shell.tab.messages`; announce each tab name and selected state. |
 | Accounts rows | `accounts.row.everydayAccount`, `accounts.row.netsaverSavings`, `accounts.row.creditCard`; each row is selectable, with a coherent reading of account name, display-safe identifier and signed balance. |
-| Detail and transaction rows | `accounts.detail.title`, `accounts.detail.availableBalance`, `accounts.detail.close`, `accounts.detail.action.pay`, `accounts.detail.action.transfer`, `accounts.detail.action.details`, `accounts.transaction.<stableID>`; list elements use opaque IDs, not account or card digits. The close button is labelled and actionable. Action controls are disabled. Dates, merchants and signed amounts are understandable in reading order. |
+| Detail and transaction rows | `accounts.detail.title`, `accounts.detail.availableBalance`, `accounts.detail.close`, `accounts.detail.action.pay`, `accounts.detail.action.transfer`, `accounts.detail.action.details`, `accounts.transaction.<stableID>`; list elements use opaque IDs, not account or card digits. The close button is labelled and actionable. Action controls are disabled. Direct VoiceOver focus on any transaction announces its date, merchant or description, and signed amount without first focusing the visual date heading. |
 | Placeholder state | `shell.placeholder.<tab>` identifies the unavailable state. There is no action to initiate the unavailable feature. |
 
 Keep interactive targets at least 44 by 44 points. Let text and rows wrap or reflow at
